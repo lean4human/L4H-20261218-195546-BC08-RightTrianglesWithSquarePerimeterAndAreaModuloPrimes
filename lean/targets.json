@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-195546-BC08-RightTrianglesWithSquarePerimeterAndAreaModuloPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "07846e88b60429276d498b614caab9c9255e138ce40b31f357268fe99e7824e7",
+      "source": {
+        "revision": "428e9ffd522102bf4da5988d7bc460e37cf39137",
+        "path": "README.md",
+        "sha256": "f58d02e2adab438f75627146daf3866217755f868a6dc3c564aae124a6c04823",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Conjecture 4.3(ii), page 15 of arXiv:1405.0290v5.",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture in 2015. The Trureturing formalization proves it for every prime above 31 by exhibiting a triangle from a fixed list."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every prime $p > 31$, there is an integer right triangle whose sides all belong to $\\{1,\\ldots,p-1\\}$ and whose perimeter and area are both nonzero quadratic residues modulo $p$.",
+          "title": "Sun’s Conjecture 4.3(ii) on right triangles with square perimeter and area",
+          "value": "Formalizes the simultaneous square conditions on the perimeter and area of a single right triangle with all three sides below the prime."
+        },
+        "zh": {
+          "statement": "对每个大于 $31$ 的素数 $p$，都存在一个整数边长的直角三角形，其三条边长均属于 $\\{1,\\ldots,p-1\\}$，且周长和面积在模 $p$ 意义下均为非零二次剩余。",
+          "title": "孙智伟猜想 4.3(ii)：周长和面积均为二次剩余的直角三角形",
+          "value": "把同一个直角三角形的三条边长均小于素数模数、周长和面积同时为非零二次剩余的要求写成一个可验证的命题。"
+        }
+      }
+    }
+  }
 }
