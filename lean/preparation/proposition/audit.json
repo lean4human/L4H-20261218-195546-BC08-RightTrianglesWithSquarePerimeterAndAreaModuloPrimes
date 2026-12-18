@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prime 31 falls outside the antecedent. The primes 37 and 41 satisfy it and are handled individually by the pinned construction.",
+      "clause": "prime-range",
+      "conclusion": "For each prime satisfying those antecedents, the rest of the definition asserts that a suitable triangle and area exist.",
+      "definitions": "Nat.Prime is the primality predicate on natural numbers. The inequality 31 < p is the strict natural-number inequality.",
+      "dependencies": "The adapter passes p, its primality proof and its strict lower bound directly to the upstream theorem at the pinned revision.",
+      "hypotheses": "The two antecedents are exactly primality and being greater than 31. Every witness condition follows inside their scope.",
+      "nonvacuity": "At p equal to 37, both antecedents hold, and the triangle with sides 5, 12 and 13 witnesses the conclusion.",
+      "quantifiers": "The outer universal binder ranges over natural numbers, and the implications require the result for each qualifying modulus.",
+      "scope_and_credit": "This modulus range belongs to Sun's part (ii) on page 15. Trureturing's construction proves the same full range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witnessing triangle may depend on the prime. At 37 and 41 the construction gives separate choices satisfying all clauses.",
+      "clause": "single-triangle",
+      "conclusion": "Both modular conclusions apply to one triangle because the area equation uses the same legs as the perimeter and Pythagorean expressions.",
+      "definitions": "The natural witnesses a and b are the two legs, c is the hypotenuse, and area is fixed by the geometric area equation.",
+      "dependencies": "The adapter unpacks one upstream triple and supplies a times b divided by two as the area witness for that very triple.",
+      "hypotheses": "Once a prime above 31 is supplied, the existential assertion requires one common choice of witnesses for all conditions.",
+      "nonvacuity": "At 41 the single triangle with sides 12, 35 and 37 yields perimeter 84 and area 210, both qualifying modulo 41.",
+      "quantifiers": "The side and area existential binders are inside the universal prime binder and cover every ensuing conjunction together.",
+      "scope_and_credit": "A single triangle is the subject of both measurements in Sun's sentence. The Trureturing proof preserves that shared choice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints zero and p are excluded for each variable. Above 41, even the largest chosen hypotenuse, 41, is strictly smaller than p.",
+      "clause": "side-range",
+      "conclusion": "Both legs and the hypotenuse individually belong to the exact finite set of side lengths named in the source.",
+      "definitions": "A natural side length lies among 1 through p minus 1 exactly when it is strictly positive and strictly smaller than p.",
+      "dependencies": "From the upstream chain zero less than a less than b less than c less than p, transitivity gives all six target bounds.",
+      "hypotheses": "These inequalities constrain the chosen triangle inside the conclusion and use the same prime as the two residue tests.",
+      "nonvacuity": "At the first admitted prime 37, the witness sides 5, 12 and 13 are strictly between the excluded endpoints.",
+      "quantifiers": "For each admitted prime, every side of the existential triangle must satisfy both of its own strict inequalities.",
+      "scope_and_credit": "Sun requires only the individual bounds. The proof provides ordered legs and a bounded hypotenuse, which suffice for those bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A degenerate equality c equal to a plus b would imply twice the positive leg product is zero, which is impossible.",
+      "clause": "right-angle",
+      "conclusion": "The side witnesses form a nondegenerate integer right triangle, with a and b as the legs and c as the hypotenuse.",
+      "definitions": "With positive legs, the identity makes c longer than each leg and shorter than their sum, and the converse of Pythagoras gives the right angle.",
+      "dependencies": "The fixed adapter passes through the exact upstream natural-number Pythagorean equality for the same three side witnesses.",
+      "hypotheses": "The positive side bounds and the natural-number identity together encode the geometric right triangle of the source.",
+      "nonvacuity": "For the witness at 37, five squared plus twelve squared equals thirteen squared, with all three sides positive.",
+      "quantifiers": "The Pythagorean identity holds for the same existential a, b and c used in all side bounds and both modular conditions.",
+      "scope_and_credit": "The requirement comes from Sun's right triangle. Its exact arithmetic realization is present in the Trureturing witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero area is excluded by the positive leg product. The exact doubling equality rules out a truncated half of an odd product.",
+      "clause": "integer-area",
+      "conclusion": "The area used by the residue condition is exactly the integer geometric area of the chosen right triangle.",
+      "definitions": "Twice the area is the product of the perpendicular sides. Two odd legs would make the hypotenuse square equal to 2 modulo 4, so their product is even.",
+      "dependencies": "The pinned theorem already supplies the exact doubling equality for a times b divided by two, and the adapter uses that area.",
+      "hypotheses": "The exact equality uses the positive leg witnesses in the naturals and determines the value before reduction modulo p.",
+      "nonvacuity": "For the 41 witness, the leg product is 420 and the area witness is the natural number 210.",
+      "quantifiers": "The natural area is an existential witness bound alongside the three sides, and its equality ties it to both legs.",
+      "scope_and_credit": "Sun states the geometric measurement as area. The formalization makes its integrality and exact value explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At 37 the two residues coincide and equal 30. At 41 they differ and equal 2 and 5, with square roots 17 and 13 respectively.",
+      "clause": "simultaneous-squares",
+      "conclusion": "There is one qualifying triangle whose perimeter and area individually lie in the nonzero square classes modulo p.",
+      "definitions": "The perimeter is the natural side sum and area is the exact natural witness. Each is cast to ZMod p and required to be nonzero and square.",
+      "dependencies": "The pinned theorem supplies two pairs of nonzero and IsSquare proofs, for the cast side sum and the cast exact area. Both pairs transfer directly.",
+      "hypotheses": "Primality, oddness and the strict side bounds make twice the leg product nonzero modulo p, which with Pythagoras ensures both measured values are nonzero.",
+      "nonvacuity": "The explicit boundary witnesses satisfy both tests together. Above 41, multiplicativity of the Legendre symbol yields a qualifying triangle in every sign case.",
+      "quantifiers": "Both residue tests sit under the same prime and triangle binders. Each IsSquare assertion permits its own square root.",
+      "scope_and_credit": "The simultaneous quadratic-residue demand is Sun's part (ii). Trureturing's construction supplies both tests throughout the original prime range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aa42850130d43d5c838ed12c0f224fc890c4954f1e55592b0bb6b76ae1c705f0",
+  "repository": "lean4human/L4H-20261218-195546-BC08-RightTrianglesWithSquarePerimeterAndAreaModuloPrimes",
+  "reviewer_operation": "site-review-YTWv0ZMGTMUS9x_bHtZA1_03rnhEaaTI4hqVDBDB1vc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the full sentence in Conjecture 4.3(ii) and the geometric definitions needed to read it. The prime range, single triangle, strict side bounds, right angle, exact integer area, and simultaneous residue conditions are all present in the same Lean proposition. For these positive sides and an odd prime, zero perimeter would yield twice the leg product equal to zero modulo p by Pythagoras, and zero area would yield leg product zero modulo p. Each contradicts the strict side bounds in a field, so the explicit nonzero conditions preserve equivalence. The original contribution is credited to Sun and the constructive solution to Trureturing.",
+  "source_digest": "7a36a37a81481b8a1c561c51463f49342636bead7c6a656c6d03a084bb974a25",
+  "target_id": "proposition"
+}

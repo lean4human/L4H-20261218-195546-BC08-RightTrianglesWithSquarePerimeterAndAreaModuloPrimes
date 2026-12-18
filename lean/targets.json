@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "07846e88b60429276d498b614caab9c9255e138ce40b31f357268fe99e7824e7",
-      "source": {
-        "revision": "16f3cd80aa5d46c6ccdeaa5f24f0b6e08645e4a0",
-        "path": "README.md",
-        "sha256": "7a36a37a81481b8a1c561c51463f49342636bead7c6a656c6d03a084bb974a25",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Conjecture 4.3(ii), page 15 of arXiv:1405.0290v5.",
-        "prior_credit": "Zhi-Wei Sun posed the conjecture in 2015. The Trureturing formalization proves it for every prime above 31 by exhibiting a triangle from a fixed list."
-      },
       "reading": {
         "en": {
           "statement": "For every prime $p > 31$, there is an integer right triangle whose sides all belong to $\\{1,\\ldots,p-1\\}$ and whose perimeter and area are both nonzero quadratic residues modulo $p$.",
@@ -35,7 +23,43 @@
           "title": "孙智伟猜想 4.3(ii)：周长和面积均为二次剩余的直角三角形",
           "value": "把同一个直角三角形的三条边长均小于素数模数、周长和面积同时为非零二次剩余的要求写成一个可验证的命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The strict bound excludes 31 and primes below it. The first two admitted primes are 37 and 41, and the strict side bounds exclude both zero and p for every side independently.",
+        "correspondence": {
+          "conclusion": "One witness supplies the three positive sides and integer area. Its perimeter and its area are each nonzero squares in the residue ring modulo the same prime.",
+          "correspondence": "Positive integer sides are exactly the natural witnesses satisfying the six bounds. Pythagoras supplies a right triangle and guarantees an even leg product. Odd primality and the side bounds make the two measured classes nonzero, so the explicit nonzero conjuncts preserve the source scope.",
+          "definitions": "The two legs and hypotenuse satisfy the natural-number Pythagorean equation. The perimeter is the side sum and the area is the unique natural number with twice its value equal to the leg product.",
+          "hypotheses": "The only hypotheses about the universally quantified modulus are primality and the strict lower bound 31. The three individual strict side bounds are requirements on the existential witness.",
+          "reviewer": "site-review-YTWv0ZMGTMUS9x_bHtZA1_03rnhEaaTI4hqVDBDB1vc",
+          "scope": "The target covers the whole of part (ii), including 37 and 41. The frozen attribution credits Sun for the conjecture and Trureturing for the finite-list construction. Part (i) concerns a different condition.",
+          "source_statement": "Sun's arXiv:1405.0290v5, page 15, Conjecture 4.3(ii), asks for a right triangle with sides among 1 through p minus 1 and with both perimeter and area quadratic residues for every prime p above 31."
+        },
+        "dependencies": "The declaration imports Mathlib for the natural-number and residue-ring expressions. The fixed solution imports the target and the pinned Trureturing theorem, whose order bounds imply the target bounds and whose area equality and two residue facts transfer directly.",
+        "domains": "The modulus, sides and area are natural numbers. The Pythagorean identity, side sum and twice-area equality are interpreted in the naturals before the two measurements are cast to ZMod p.",
+        "evidence": {
+          "audit_sha256": "b01be7bf9c6793c43c4e1c79eaf94c3dbe1cac5a1af49a34ffbb396014195ec6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aa42850130d43d5c838ed12c0f224fc890c4954f1e55592b0bb6b76ae1c705f0"
+        },
+        "nonvacuity": "At p equal to 37 the sides 5, 12 and 13 give perimeter and area 30, and 17 squared reduces to 30. The upper range is covered by exhausting the Legendre-symbol cases.",
+        "preparer": "site-publication-16f3cd80aa5d46c6ccdeaa5f24f0b6e08645e4a0",
+        "reviewer": "site-review-YTWv0ZMGTMUS9x_bHtZA1_03rnhEaaTI4hqVDBDB1vc",
+        "source_sha256": "7a36a37a81481b8a1c561c51463f49342636bead7c6a656c6d03a084bb974a25",
+        "target_digest": "07846e88b60429276d498b614caab9c9255e138ce40b31f357268fe99e7824e7"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Conjecture 4.3(ii), page 15 of arXiv:1405.0290v5.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture in 2015. The Trureturing formalization proves it for every prime above 31 by exhibiting a triangle from a fixed list.",
+        "revision": "16f3cd80aa5d46c6ccdeaa5f24f0b6e08645e4a0",
+        "sha256": "7a36a37a81481b8a1c561c51463f49342636bead7c6a656c6d03a084bb974a25"
+      },
+      "state": "ready",
+      "target_digest": "07846e88b60429276d498b614caab9c9255e138ce40b31f357268fe99e7824e7"
     }
   }
 }
