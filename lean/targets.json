@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "07846e88b60429276d498b614caab9c9255e138ce40b31f357268fe99e7824e7",
       "source": {
-        "revision": "428e9ffd522102bf4da5988d7bc460e37cf39137",
+        "revision": "16f3cd80aa5d46c6ccdeaa5f24f0b6e08645e4a0",
         "path": "README.md",
-        "sha256": "f58d02e2adab438f75627146daf3866217755f868a6dc3c564aae124a6c04823",
+        "sha256": "7a36a37a81481b8a1c561c51463f49342636bead7c6a656c6d03a084bb974a25",
         "authors": [
           "Zhi-Wei Sun"
         ],
